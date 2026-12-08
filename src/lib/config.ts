@@ -3,7 +3,9 @@ export const site = {
   name: "SUBQYU",
   fullName: "SUBQYU Research",
   domain: "subqyu.com",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://subqyu.com",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.RAILWAY_PUBLIC_DOMAIN ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}` : "https://subqyu.com"),
   supportEmail: process.env.SUPPORT_EMAIL ?? "support@subqyu.com",
   ordersFrom: process.env.EMAIL_FROM ?? "SUBQYU Research <orders@subqyu.com>",
   adminNotifyEmail: process.env.ADMIN_NOTIFY_EMAIL ?? "",

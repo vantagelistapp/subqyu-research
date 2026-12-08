@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
-import { CheckoutError, cancelOrder, createOrder, markOrderPaid } from "@/lib/orders";
+import { CheckoutError, cancelOrder, createOrder, markOrderPaid, sweepExpiredOrders } from "@/lib/orders";
 import { enabledPaymentMethods } from "@/lib/payments";
 import { nmiSale } from "@/lib/payments/nmi";
 import { createCryptoInvoice } from "@/lib/payments/nowpayments";
@@ -43,6 +43,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Card details are missing." }, { status: 400 });
   }
 
+  await sweepExpiredOrders().catch((e) => console.error("sweep failed", e));
   const user = await getCurrentUser();
   let order;
   try {

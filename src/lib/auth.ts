@@ -1,4 +1,5 @@
 import "server-only";
+import crypto from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { SignJWT, jwtVerify } from "jose";
@@ -8,10 +9,14 @@ import { db } from "./db";
 const COOKIE = "sq_session";
 const MAX_AGE = 60 * 60 * 24 * 30;
 
+// Signs login sessions. Uses AUTH_SECRET when set; otherwise derives a stable key from the
+// (secret) database URL so a fresh deploy works without extra setup.
 function secret() {
   const s = process.env.AUTH_SECRET;
-  if (!s || s.length < 32) throw new Error("AUTH_SECRET must be set (32+ chars)");
-  return new TextEncoder().encode(s);
+  if (s && s.length >= 32) return new TextEncoder().encode(s);
+  const dbUrl = process.env.DATABASE_URL;
+  if (!dbUrl) throw new Error("Set AUTH_SECRET (32+ characters) or DATABASE_URL");
+  return new Uint8Array(crypto.createHash("sha256").update(`subqyu-session:${dbUrl}`).digest());
 }
 
 export async function hashPassword(pw: string) {

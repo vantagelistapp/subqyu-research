@@ -4,6 +4,7 @@ import type { PaymentMethod, Prisma } from "@prisma/client";
 import { db } from "./db";
 import { discountAmount, shippingCost, type ShippingSpeed } from "./pricing";
 import { sendOrderCancelled, sendPaymentReceived } from "./email";
+import { manualPay } from "./config";
 
 export class CheckoutError extends Error {}
 
@@ -150,4 +151,16 @@ export async function cancelOrder(orderId: string, reason: string, notify = true
   });
   if (result && notify) await sendOrderCancelled(result, reason);
   return result;
+}
+
+// Cancels unpaid Zelle/ACH/crypto orders after the hold window and returns their stock.
+// Runs at most every 10 minutes, triggered by checkout and admin page loads, so no cron job is needed.
+let lastSweep = 0;
+export async function sweepExpiredOrders(force = false) {
+  if (!force && Date.now() - lastSweep < 10 * 60 * 1000) return 0;
+  lastSweep = Date.now();
+  const cutoff = new Date(Date.now() - manualPay.holdHours * 3600 * 1000);
+  const stale = await db.order.findMany({ where: { status: "PENDING_PAYMENT", createdAt: { lt: cutoff } }, select: { id: true } });
+  for (const o of stale) await cancelOrder(o.id, `Payment not received within ${manualPay.holdHours} hours`);
+  return stale.length;
 }

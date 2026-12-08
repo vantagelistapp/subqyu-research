@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LayoutDashboard, Package, ShoppingBag, Tags, Percent, Users, Mail, ExternalLink } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
+import { sweepExpiredOrders } from "@/lib/orders";
 import { Logo } from "@/components/Logo";
 
 export const metadata = { title: "Admin", robots: { index: false } };
@@ -17,6 +18,7 @@ const nav = [
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const user = await requireAdmin();
+  await sweepExpiredOrders();
   return (
     <div className="flex min-h-screen">
       <aside className="hidden w-60 shrink-0 border-r border-line bg-panel p-5 md:block">

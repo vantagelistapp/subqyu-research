@@ -29,7 +29,9 @@ async function main() {
   for (const c of categories) await db.category.upsert({ where: { slug: c.slug }, create: c, update: c });
   const cats = Object.fromEntries((await db.category.findMany()).map((c) => [c.slug, c.id]));
 
-  for (const p of products) {
+  // Sample products are only added to an empty store, so products you delete never come back.
+  const hasProducts = (await db.product.count()) > 0;
+  for (const p of hasProducts ? [] : products) {
     const { variants, category, ...data } = p;
     const exists = await db.product.findUnique({ where: { slug: p.slug } });
     if (exists) continue;
@@ -45,6 +47,7 @@ async function main() {
   const email = process.env.ADMIN_EMAIL?.toLowerCase();
   const password = process.env.ADMIN_PASSWORD;
   if (email && password) {
+    // Creates the admin once. Changing ADMIN_PASSWORD later does not overwrite a password set in the app.
     await db.user.upsert({
       where: { email },
       create: { email, name: "Store Admin", role: "ADMIN", passwordHash: await bcrypt.hash(password, 12) },
