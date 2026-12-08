@@ -27,8 +27,7 @@ function layout(title: string, body: string) {
   <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
   <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#121216;border:1px solid #26262c;border-radius:12px">
   <tr><td style="padding:28px 32px;border-bottom:1px solid #26262c">
-    <div style="font-size:26px;font-weight:800;letter-spacing:1px"><span style="color:#d9d9e0">SUB</span><span style="color:#ff1f8f">QYU</span></div>
-    <div style="font-size:11px;letter-spacing:6px;color:#9a9aa5">RESEARCH</div>
+    <img src="${site.url}/images/logo.png" width="220" alt="SUBQYU Research" style="display:block;border:0;width:220px;height:auto" />
   </td></tr>
   <tr><td style="padding:28px 32px">
     <h1 style="margin:0 0 16px;font-size:20px;color:#fff">${title}</h1>

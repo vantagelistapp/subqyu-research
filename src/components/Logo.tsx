@@ -1,26 +1,21 @@
+import Image from "next/image";
 import Link from "next/link";
 
-export function Logo({ size = "md", href = "/" }: { size?: "sm" | "md" | "lg" | "xl"; href?: string | null }) {
-  const scale = { sm: "text-xl", md: "text-3xl", lg: "text-5xl", xl: "text-6xl md:text-8xl" }[size];
-  const sub = { sm: "text-[0.5rem] tracking-[0.5em]", md: "text-[0.62rem] tracking-[0.62em]", lg: "text-sm tracking-[0.8em]", xl: "text-lg md:text-3xl tracking-[0.6em]" }[size];
-  const inner = (
-    <span className="inline-flex flex-col items-center leading-none select-none">
-      <span className={`font-display font-black italic ${scale} tracking-tight`}>
-        <span className="text-metal">SUB</span>
-        <span className="text-hot">QYU</span>
-      </span>
-      <span className={`mt-1 flex w-full items-center gap-2 text-metal font-semibold ${sub}`}>
-        <span className="h-px flex-1 bg-chrome/50" />
-        RESEARCH
-        <span className="h-px flex-1 bg-chrome/50" />
-      </span>
-    </span>
-  );
+// Official SUBQYU Research logo (transparent PNG/WebP in /public/images).
+const sizes = {
+  sm: "h-6 w-auto",
+  md: "h-9 w-auto",
+  lg: "h-16 w-auto",
+  xl: "h-auto w-full max-w-[560px]",
+};
+
+export function Logo({ size = "md", href = "/", priority = false }: { size?: keyof typeof sizes; href?: string | null; priority?: boolean }) {
+  const img = <Image src="/images/logo.webp" alt="SUBQYU Research" width={800} height={143} priority={priority || size === "md" || size === "xl"} className={sizes[size]} />;
   return href ? (
-    <Link href={href} aria-label="SUBQYU Research home">
-      {inner}
+    <Link href={href} aria-label="SUBQYU Research home" className="inline-block shrink-0">
+      {img}
     </Link>
   ) : (
-    inner
+    img
   );
 }
