@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: "SUBQYU Research | Research Peptides & Lab Supplies", template: "%s | SUBQYU Research" },
   description: "Premium research peptides, compounds and laboratory essentials with third-party testing and batch-specific certificates of analysis. For research use only.",
-  openGraph: { siteName: "SUBQYU Research", type: "website" },
+  openGraph: { siteName: "SUBQYU Research", type: "website", images: ["/images/og-image.jpg"] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

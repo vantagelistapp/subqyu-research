@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, FlaskConical, ShieldCheck, Layers, Microscope, FileText, Fingerprint, TestTubes, Truck, Headphones, Beaker } from "lucide-react";
 import { Logo } from "@/components/Logo";
@@ -21,8 +22,12 @@ export default async function Home() {
     <>
       {/* HERO */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_60%,rgba(255,31,143,0.22),transparent_55%)]" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 lg:grid-cols-2 lg:py-24">
+        <div className="absolute inset-y-0 right-0 hidden w-[64%] lg:block">
+          <Image src="/images/hero-vials.webp" alt="SUBQYU Research vials on a lit display platform" fill priority sizes="64vw" className="object-cover object-[60%_50%]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/10 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-ink/30" />
+        </div>
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 lg:min-h-[620px] lg:grid-cols-2 lg:py-24">
           <div>
             <div className="inline-flex items-center gap-3 border border-magenta/50 bg-magenta/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-magenta-300 [clip-path:polygon(8px_0,100%_0,calc(100%-8px)_100%,0_100%)]">
               <FlaskConical className="h-4 w-4" /> Research-use only supplies
@@ -47,11 +52,9 @@ export default async function Home() {
               <span className="flex items-center gap-3"><Microscope className="h-7 w-7 text-white" /> 99%+ purity<br />standards</span>
             </div>
           </div>
-          <div className="relative mx-auto h-[420px] w-full max-w-xl">
-            <div className="absolute bottom-6 left-1/2 h-24 w-[90%] -translate-x-1/2 rounded-[50%] border-b-4 border-magenta bg-gradient-to-b from-[#1a1a20] to-black shadow-[0_20px_60px_rgba(255,31,143,0.45)]" />
-            <Vial name="Research" amount="10 mg" tone="light" className="absolute bottom-16 left-[4%] h-64 opacity-90" />
-            <Vial name="Research" amount="10 mg" tone="light" className="absolute bottom-16 right-[4%] h-64 opacity-90" />
-            <Vial name="Compound" amount="10 mg" tone="light" className="absolute bottom-12 left-1/2 h-80 -translate-x-1/2 drop-shadow-[0_0_40px_rgba(255,31,143,0.35)]" />
+          <div className="relative -mx-4 aspect-[2/1] lg:hidden">
+            <Image src="/images/hero-vials.webp" alt="SUBQYU Research vials on a lit display platform" fill priority sizes="100vw" className="object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/40" />
           </div>
         </div>
       </section>
