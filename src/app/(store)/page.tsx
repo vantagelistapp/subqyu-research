@@ -128,19 +128,19 @@ export default async function Home() {
       )}
 
       {/* QUALITY */}
-      <section className="border-y border-line bg-[linear-gradient(90deg,#000,#0d0d12)]">
+      <section className="overflow-hidden">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 lg:grid-cols-2">
           <figure className="relative">
-            <div className="absolute -inset-6 rounded-3xl bg-magenta/20 blur-3xl" aria-hidden />
             <Image
               src="/images/coa-scene.webp"
               alt="SUBQYU Research vials next to a Certificate of Analysis on a clipboard"
               width={1400}
               height={862}
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="relative rounded-2xl border border-line shadow-2xl"
+              className="relative w-full lg:-ml-8"
+              style={fade}
             />
-            <figcaption className="relative mt-3 text-center text-[11px] uppercase tracking-widest text-mute">Sample certificate shown for illustration</figcaption>
+            <figcaption className="relative -mt-2 text-center text-[11px] uppercase tracking-widest text-mute">Sample certificate shown for illustration</figcaption>
           </figure>
           <div>
             <div className="eyebrow">Quality you can verify</div>
@@ -182,6 +182,11 @@ export default async function Home() {
     </>
   );
 }
+
+// Feathers an image's edges into the black page background (no card, no border).
+const fadeMask =
+  "linear-gradient(to right, transparent, black 18%, black 82%, transparent), linear-gradient(to bottom, transparent, black 14%, black 86%, transparent)";
+const fade = { maskImage: fadeMask, WebkitMaskImage: fadeMask, maskComposite: "intersect", WebkitMaskComposite: "source-in" } as const;
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
