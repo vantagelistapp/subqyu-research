@@ -130,23 +130,18 @@ export default async function Home() {
       {/* QUALITY */}
       <section className="border-y border-line bg-[linear-gradient(90deg,#000,#0d0d12)]">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 lg:grid-cols-2">
-          <div className="relative mx-auto h-80 w-full max-w-md">
-            <div className="absolute right-0 top-0 h-72 w-60 rotate-6 rounded-lg border border-line bg-gradient-to-b from-[#ececf1] to-[#c9c9d3] p-5 text-ink shadow-2xl">
-              <div className="text-center text-xs font-bold tracking-widest">CERTIFICATE OF ANALYSIS</div>
-              <svg viewBox="0 0 200 80" className="mt-4 w-full">
-                <polyline fill="none" stroke="#16161c" strokeWidth="1.2" points="0,75 30,74 45,73 52,20 58,73 90,72 100,40 106,72 140,71 150,8 156,71 200,70" />
-              </svg>
-              <div className="mt-3 space-y-1.5">
-                {[0, 1, 2, 3].map((i) => (
-                  <div key={i} className="h-1.5 rounded bg-ink/20" style={{ width: `${90 - i * 15}%` }} />
-                ))}
-              </div>
-              <div className="absolute -bottom-6 -left-6 grid h-24 w-24 place-items-center rounded-full border-4 border-magenta bg-ink text-center text-[10px] font-bold uppercase leading-tight text-white shadow-[0_0_30px_rgba(255,31,143,0.6)]">
-                <span><ShieldCheck className="mx-auto mb-1 h-6 w-6 text-magenta" />Third-party<br />tested</span>
-              </div>
-            </div>
-            <Vial name="Research" amount="10 mg" className="absolute bottom-0 left-0 h-64" />
-          </div>
+          <figure className="relative">
+            <div className="absolute -inset-6 rounded-3xl bg-magenta/20 blur-3xl" aria-hidden />
+            <Image
+              src="/images/coa-scene.webp"
+              alt="SUBQYU Research vials next to a Certificate of Analysis on a clipboard"
+              width={1400}
+              height={862}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="relative rounded-2xl border border-line shadow-2xl"
+            />
+            <figcaption className="relative mt-3 text-center text-[11px] uppercase tracking-widest text-mute">Sample certificate shown for illustration</figcaption>
+          </figure>
           <div>
             <div className="eyebrow">Quality you can verify</div>
             <h2 className="mt-4 font-display text-4xl font-bold leading-tight md:text-5xl">
